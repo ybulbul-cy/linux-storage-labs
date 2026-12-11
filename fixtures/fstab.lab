@@ -1,0 +1,13 @@
+# fixtures/fstab.lab — TEACHING TEMPLATE. Never copy this into /etc/fstab.
+# The lab renders a copy inside its own workdir, replacing the two
+# placeholders, then checks it with:  findmnt --verify --tab-file <copy>
+# and mounts ONE explicit target from it with: mount --fstab <copy> <target>
+#
+# <source>          <target>         <type> <options>                         <dump> <pass>
+UUID=@FS_UUID@      @MOUNT_TARGET@   ext4   ro,nodev,nosuid,noexec,noatime    0      0
+#
+# field 1: UUID= is stable across reboots and device renames (/dev/loopNp1 is not)
+# field 4: ro = read-only; nodev/nosuid/noexec = do not trust device files, setuid
+#          bits or executables on this filesystem; noatime = no access-time writes
+# field 5: dump (legacy backup flag) — 0
+# field 6: fsck pass — 0 = never fsck at boot (a lab image must not be checked by the host)

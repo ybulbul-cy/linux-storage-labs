@@ -1,0 +1,20 @@
+== lab02 verify — run m3lfd2yxxyhyjmuu — 2026-12-11T09:54:31Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  loop /dev/loop0 is backed by our image (path+inode+device match)
+PASS  image size is 512 MiB = 536870912 bytes (not 512 MB = 512000000) (= 536870912)
+   sgdisk -p (read from the image file):
+     
+     Number  Start (sector)    End (sector)  Size       Code  Name
+        1            2048         1048542   511.0 MiB   8300  pee5vfksx
+PASS  image holds exactly one GPT partition (= 1)
+PASS  partition starts at sector 2048 (1 MiB alignment) (= 2048)
+PASS  partition type code is 8300 (Linux filesystem) (= 8300)
+PASS  partition name matches the random name we wrote (= pee5vfksx)
+PASS  lsblk -J shows the partition as child of our loop (= /dev/loop0p1)
+PASS  child type is part (= part)
+PASS  child's parent kernel name is our loop (= loop0)
+PASS  kernel partition size equals table size ((last-first+1)*512) (= 535805440)
+PASS  PARTUUID probed on the partition device equals the GUID in the image (= e9dd5440-e247-4613-ab7a-0058e6a892a5)
+   sectors: logical=512 physical=512
+PASS  registry ownership chain image->loop->partition verified
+RESULT: PASS (12/12)

@@ -1,0 +1,36 @@
+== lab05 verify — run 5kevmt5robzjchgc — 2026-12-11T09:54:44Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  uid 345273 has no account (numeric-only identity)
+PASS  uid 672232 has no account (numeric-only identity)
+PASS  uid 635083 has no account (numeric-only identity)
+   access matrix (op r=read w=write x=search/exec):
+PASS  A r private (= yes)
+PASS  A w private (= yes)
+PASS  B r private (= no)
+PASS  C r private (= no)
+PASS  A w shared (= yes)
+PASS  B w shared (= yes)
+PASS  B x shared (= yes)
+PASS  C r shared (= no)
+PASS  C w shared (= no)
+PASS  A w public.txt (= yes)
+PASS  B r public.txt (= yes)
+PASS  B w public.txt (= no)
+PASS  C r public.txt (= yes)
+PASS  C w public.txt (= no)
+PASS  umask 027 -> new file mode 640 (= 640)
+PASS  umask 077 -> new file mode 600 (= 600)
+PASS  setgid dir: B's new file inherits group gs (= 598308)
+PASS  shared dir mode is 2770 (setgid) (= 2770)
+PASS  C r acl (= yes)
+PASS  C x acl (= yes)
+PASS  C w acl (= no)
+PASS  B r acl (= no)
+PASS  C r acl/doc.txt (= yes)
+PASS  C w acl/doc.txt (= no)
+PASS  B r acl/doc.txt (= no)
+   getfacl acl/doc.txt: user::rw- user:635083:r-- group::--- mask::r-- other::--- 
+PASS  ACL entry user:635083:r-- present
+PASS  ACL mask entry present
+PASS  ls shows '+' for a file with an ACL
+RESULT: PASS (31/31)

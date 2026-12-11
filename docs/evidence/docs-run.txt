@@ -1,0 +1,36 @@
+PASS  D-GUIDE-00-safety chapter has all required sections
+PASS  D-ANS-00-safety review answer is present
+PASS  D-GUIDE-01-storage-model chapter has all required sections
+PASS  D-ANS-01-storage-model review answer is present
+PASS  D-GUIDE-02-inspection chapter has all required sections
+PASS  D-ANS-02-inspection review answer is present
+PASS  D-GUIDE-03-partitions chapter has all required sections
+PASS  D-ANS-03-partitions review answer is present
+PASS  D-GUIDE-04-filesystems chapter has all required sections
+PASS  D-ANS-04-filesystems review answer is present
+PASS  D-GUIDE-05-mounts-fstab chapter has all required sections
+PASS  D-ANS-05-mounts-fstab review answer is present
+PASS  D-GUIDE-06-permissions chapter has all required sections
+PASS  D-ANS-06-permissions review answer is present
+PASS  D-GUIDE-07-lvm chapter has all required sections
+PASS  D-ANS-07-lvm   review answer is present
+PASS  D-GUIDE-08-capacity chapter has all required sections
+PASS  D-ANS-08-capacity review answer is present
+PASS  D-GUIDE-09-backup-restore chapter has all required sections
+PASS  D-ANS-09-backup-restore review answer is present
+PASS  D-GUIDE-10-troubleshooting chapter has all required sections
+PASS  D-ANS-10-troubleshooting review answer is present
+PASS  D-LAB01        lab README has all required sections
+PASS  D-LAB02        lab README has all required sections
+PASS  D-LAB03        lab README has all required sections
+PASS  D-LAB04        lab README has all required sections
+PASS  D-LAB05        lab README has all required sections
+PASS  D-LAB06        lab README has all required sections
+PASS  D-LAB07        lab README has all required sections
+PASS  D-LAB08        lab README has all required sections
+PASS  D-LAB09        lab README has all required sections
+PASS  D-HONEST-06    lab06 README states NOT EXECUTED, claims no run result
+PASS  D-HONEST-07    lab07 README states NOT EXECUTED, claims no run result
+PASS  D-LINKS        all relative links resolve
+
+SUMMARY: 34 passed, 0 failed, 0 not executed

@@ -1,0 +1,34 @@
+D-GUIDE-00-safety	PASS	chapter has all required sections
+D-ANS-00-safety	PASS	review answer is present
+D-GUIDE-01-storage-model	PASS	chapter has all required sections
+D-ANS-01-storage-model	PASS	review answer is present
+D-GUIDE-02-inspection	PASS	chapter has all required sections
+D-ANS-02-inspection	PASS	review answer is present
+D-GUIDE-03-partitions	PASS	chapter has all required sections
+D-ANS-03-partitions	PASS	review answer is present
+D-GUIDE-04-filesystems	PASS	chapter has all required sections
+D-ANS-04-filesystems	PASS	review answer is present
+D-GUIDE-05-mounts-fstab	PASS	chapter has all required sections
+D-ANS-05-mounts-fstab	PASS	review answer is present
+D-GUIDE-06-permissions	PASS	chapter has all required sections
+D-ANS-06-permissions	PASS	review answer is present
+D-GUIDE-07-lvm	PASS	chapter has all required sections
+D-ANS-07-lvm	PASS	review answer is present
+D-GUIDE-08-capacity	PASS	chapter has all required sections
+D-ANS-08-capacity	PASS	review answer is present
+D-GUIDE-09-backup-restore	PASS	chapter has all required sections
+D-ANS-09-backup-restore	PASS	review answer is present
+D-GUIDE-10-troubleshooting	PASS	chapter has all required sections
+D-ANS-10-troubleshooting	PASS	review answer is present
+D-LAB01	PASS	lab README has all required sections
+D-LAB02	PASS	lab README has all required sections
+D-LAB03	PASS	lab README has all required sections
+D-LAB04	PASS	lab README has all required sections
+D-LAB05	PASS	lab README has all required sections
+D-LAB06	PASS	lab README has all required sections
+D-LAB07	PASS	lab README has all required sections
+D-LAB08	PASS	lab README has all required sections
+D-LAB09	PASS	lab README has all required sections
+D-HONEST-06	PASS	lab06 README states NOT EXECUTED, claims no run result
+D-HONEST-07	PASS	lab07 README states NOT EXECUTED, claims no run result
+D-LINKS	PASS	all relative links resolve

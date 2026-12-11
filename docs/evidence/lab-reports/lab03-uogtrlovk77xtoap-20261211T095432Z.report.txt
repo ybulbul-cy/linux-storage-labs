@@ -1,0 +1,12 @@
+== lab03 verify — run uogtrlovk77xtoap — 2026-12-11T09:54:35Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  blkid TYPE (= ext4)
+PASS  blkid LABEL equals registry (= f2ihmhcss64)
+PASS  blkid UUID equals registry (= 8fd4fba3-7f75-4868-b074-4fefbbc42bc2)
+   dumpe2fs: block size=4096 block count=130811 inode count=130816 state=clean
+PASS  filesystem state is clean (= clean)
+PASS  superblock magic is ext2/3/4 (0xEF53) (= 0xEF53)
+PASS  superblock UUID equals registry (= 8fd4fba3-7f75-4868-b074-4fefbbc42bc2)
+PASS  inode table exists (inode count > 0)
+PASS  filesystem is not mounted anywhere (= )
+RESULT: PASS (8/8)

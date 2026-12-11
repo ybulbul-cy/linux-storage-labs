@@ -1,0 +1,21 @@
+== lab04 verify — run alpne7ngcv4csl53 — 2026-12-11T09:54:39Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  findmnt source is our partition (= /dev/loop0p1)
+PASS  findmnt target is the lab dir (= /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7)
+PASS  findmnt fstype (= ext4)
+   options: ro,nosuid,nodev,noexec,noatime
+PASS  mount option 'ro' active (from the lab fstab copy)
+PASS  mount option 'nodev' active (from the lab fstab copy)
+PASS  mount option 'nosuid' active (from the lab fstab copy)
+PASS  mount option 'noexec' active (from the lab fstab copy)
+PASS  mount option 'noatime' active (from the lab fstab copy)
+PASS  write on the ro mount is refused (live check)
+   recorded ro error during setup: sh: 1: cannot create /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7/ro-probe: Read-only file system
+PASS  setup's ro experiment failed with EROFS
+PASS  data written while rw survives remount/umount/mount (= 5781fc5ba896aef6eabd288e0020a95853b2c262fc04bc87a1b2349a81b00a68)
+   findmnt --verify --tab-file: rc=0 Success, no errors or warnings detected 
+PASS  findmnt --verify accepts the lab fstab copy (= 0)
+PASS  setup-time verify of the lab fstab copy (= 0)
+PASS  /etc/fstab unchanged (sha256) (= a6b093c9916c6c54e5d634d3689f1a0132e14cce0b8e50ff445da8e85acfbd17)
+PASS  lab UUID is not in /etc/fstab
+RESULT: PASS (15/15)

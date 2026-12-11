@@ -1,0 +1,6 @@
+mutant	change	result
+1	sl_check_loop accepts any backing	KILLED by u_loop_inode_mismatch, u_loop_path_mismatch
+2	sl_check_unmounted is a no-op	KILLED by u_fsck_mounted_refused
+3	umount -l/-f no longer refused	KILLED by u_umount_force_lazy
+4	symlink-component check removed	SURVIVED (equivalent: the canonical-path check rejects the same inputs first; kept as defence in depth)
+5	read-only argument guard for sl_q removed	KILLED by u_query_write_flags, u_fsck_write_modes

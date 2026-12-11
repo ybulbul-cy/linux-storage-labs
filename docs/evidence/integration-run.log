@@ -1,0 +1,962 @@
+
+$ /home/user/linux-storage/scripts/preflight.sh --confirm-disposable-vm --allow-container-in-vm
+== preflight (LAB NOTEBOOK storage labs v1.0.0) 2026-12-11T09:54:28Z
+distro : Ubuntu 24.04.5 LTS
+kernel : 6.18.44-fc-v1523 (x86_64)
+bash   : 5.2.21(1)-release
+tool   : util-linux (lsblk) — lsblk from util-linux 2.39.3
+tool   : e2fsprogs (mkfs.ext4) — mke2fs 1.47.0 (5-Feb-2023)
+tool   : gdisk (sgdisk) — GPT fdisk (sgdisk) version 1.0.10
+tool   : parted (partprobe) — partprobe (GNU parted) 3.6
+tool   : lvm2 (lvm) — 2.03.16(2) (2022-05-18)
+tool   : acl (setfacl) — setfacl 2.3.2
+tool   : jq (jq) — jq-1.7
+tool   : tar (tar) — tar (GNU tar) 1.35
+kernel : loop=1 ext4=1 device-mapper=0
+space  : 61364 MiB free at /var/tmp/storage-lab (need >= 3072 MiB) — base /var/tmp/storage-lab
+privs  : root
+virt   : vm=kvm container=docker
+RESULT : READY
+
+$ /home/user/linux-storage/scripts/preflight.sh --allow-container-in-vm
+== preflight (LAB NOTEBOOK storage labs v1.0.0) 2026-12-11T09:54:28Z
+distro : Ubuntu 24.04.5 LTS
+kernel : 6.18.44-fc-v1523 (x86_64)
+bash   : 5.2.21(1)-release
+tool   : util-linux (lsblk) — lsblk from util-linux 2.39.3
+tool   : e2fsprogs (mkfs.ext4) — mke2fs 1.47.0 (5-Feb-2023)
+tool   : gdisk (sgdisk) — GPT fdisk (sgdisk) version 1.0.10
+tool   : parted (partprobe) — partprobe (GNU parted) 3.6
+tool   : lvm2 (lvm) — 2.03.16(2) (2022-05-18)
+tool   : acl (setfacl) — setfacl 2.3.2
+tool   : jq (jq) — jq-1.7
+tool   : tar (tar) — tar (GNU tar) 1.35
+kernel : loop=1 ext4=1 device-mapper=0
+space  : 61364 MiB free at /var/tmp/storage-lab (need >= 3072 MiB) — base /var/tmp/storage-lab
+privs  : root
+virt   : vm=kvm container=docker
+RESULT : REFUSED — pass --confirm-disposable-vm to state this is a disposable VM with a fresh snapshot.
+         (This flag is an operator promise; the script cannot prove it.)
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab01 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:28Z] [INFO] == lab01 setup (workdir /var/tmp/storage-lab/kjt6kddq3247p5wf)
+[2026-12-11T09:54:28Z] [INFO] run kjt6kddq3247p5wf initialised at /var/tmp/storage-lab/kjt6kddq3247p5wf
+[2026-12-11T09:54:28Z] [INFO] LAB-01 setup done (read-only lab: nothing on any block device was changed)
+[2026-12-11T09:54:28Z] [INFO] == lab01 setup exit=0
+[2026-12-11T09:54:28Z] [INFO] == lab01 verify (workdir /var/tmp/storage-lab/kjt6kddq3247p5wf)
+== lab01 verify — run kjt6kddq3247p5wf — 2026-12-11T09:54:28Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+   findmnt -T workdir: source=/dev/vda target=/ fstype=ext4
+PASS  findmnt and df name the same mount source (= /dev/vda)
+PASS  findmnt and df name the same mount target (= /)
+PASS  df size equals statfs f_blocks*f_frsize (= 270553174016)
+   lsblk: /dev/vda is TYPE=disk (block device behind the workdir filesystem)
+PASS  lsblk knows the block device behind the workdir mount
+   sparse.bin: apparent=67108864 bytes, allocated=0 bytes
+PASS  sparse file apparent size is 64 MiB (MiB = 1048576 B) (= 67108864)
+PASS  sparse file allocates < 1 MiB on disk (du counts blocks)
+PASS  dense file allocates >= 4 MiB
+PASS  200 empty files exist (= 200)
+PASS  du --inodes counts 200 files + 1 directory (= 201)
+   many/: inodes=201, allocated=4096 bytes (only the directory blocks)
+   df -i: inodes total=16777216 used=199099
+PASS  df -i reports inode usage below the total
+RESULT: PASS (10/10)
+[2026-12-11T09:54:29Z] [INFO] == lab01 verify exit=0
+[2026-12-11T09:54:29Z] [INFO] == lab01 cleanup (workdir /var/tmp/storage-lab/kjt6kddq3247p5wf)
+[2026-12-11T09:54:29Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/kjt6kddq3247p5wf/facts.json
+[2026-12-11T09:54:29Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:29Z] [INFO] MUTATE rm -r --one-file-system --preserve-root=all -- /var/tmp/storage-lab/kjt6kddq3247p5wf/obs-x5l7ydy
+[2026-12-11T09:54:29Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:29Z] [INFO] cleanup complete for run kjt6kddq3247p5wf
+[2026-12-11T09:54:29Z] [INFO] == lab01 cleanup exit=0
+[2026-12-11T09:54:29Z] [INFO] report: /home/user/linux-storage/logs/lab01-kjt6kddq3247p5wf-20261211T095428Z.report.txt
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab02 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:29Z] [INFO] == lab02 setup (workdir /var/tmp/storage-lab/m3lfd2yxxyhyjmuu)
+[2026-12-11T09:54:29Z] [INFO] run m3lfd2yxxyhyjmuu initialised at /var/tmp/storage-lab/m3lfd2yxxyhyjmuu
+[2026-12-11T09:54:29Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/m3lfd2yxxyhyjmuu/img-pfhjlsnq5e.img
+[2026-12-11T09:54:29Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:29Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pee5vfksx -- /var/tmp/storage-lab/m3lfd2yxxyhyjmuu/img-pfhjlsnq5e.img
+[2026-12-11T09:54:30Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:30Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/m3lfd2yxxyhyjmuu/img-pfhjlsnq5e.img
+[2026-12-11T09:54:30Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:31Z] [INFO] LAB-02 setup done: image=/var/tmp/storage-lab/m3lfd2yxxyhyjmuu/img-pfhjlsnq5e.img loop=/dev/loop0 part=/dev/loop0p1
+[2026-12-11T09:54:31Z] [INFO] == lab02 setup exit=0
+[2026-12-11T09:54:31Z] [INFO] == lab02 verify (workdir /var/tmp/storage-lab/m3lfd2yxxyhyjmuu)
+== lab02 verify — run m3lfd2yxxyhyjmuu — 2026-12-11T09:54:31Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  loop /dev/loop0 is backed by our image (path+inode+device match)
+PASS  image size is 512 MiB = 536870912 bytes (not 512 MB = 512000000) (= 536870912)
+   sgdisk -p (read from the image file):
+     
+     Number  Start (sector)    End (sector)  Size       Code  Name
+        1            2048         1048542   511.0 MiB   8300  pee5vfksx
+PASS  image holds exactly one GPT partition (= 1)
+PASS  partition starts at sector 2048 (1 MiB alignment) (= 2048)
+PASS  partition type code is 8300 (Linux filesystem) (= 8300)
+PASS  partition name matches the random name we wrote (= pee5vfksx)
+PASS  lsblk -J shows the partition as child of our loop (= /dev/loop0p1)
+PASS  child type is part (= part)
+PASS  child's parent kernel name is our loop (= loop0)
+PASS  kernel partition size equals table size ((last-first+1)*512) (= 535805440)
+PASS  PARTUUID probed on the partition device equals the GUID in the image (= e9dd5440-e247-4613-ab7a-0058e6a892a5)
+   sectors: logical=512 physical=512
+PASS  registry ownership chain image->loop->partition verified
+RESULT: PASS (12/12)
+[2026-12-11T09:54:32Z] [INFO] == lab02 verify exit=0
+[2026-12-11T09:54:32Z] [INFO] == lab02 cleanup (workdir /var/tmp/storage-lab/m3lfd2yxxyhyjmuu)
+[2026-12-11T09:54:32Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/m3lfd2yxxyhyjmuu/facts.json
+[2026-12-11T09:54:32Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:32Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:54:32Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:32Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/m3lfd2yxxyhyjmuu/img-pfhjlsnq5e.img
+[2026-12-11T09:54:32Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:32Z] [INFO] cleanup complete for run m3lfd2yxxyhyjmuu
+[2026-12-11T09:54:32Z] [INFO] == lab02 cleanup exit=0
+[2026-12-11T09:54:32Z] [INFO] report: /home/user/linux-storage/logs/lab02-m3lfd2yxxyhyjmuu-20261211T095429Z.report.txt
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab03 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:32Z] [INFO] == lab03 setup (workdir /var/tmp/storage-lab/uogtrlovk77xtoap)
+[2026-12-11T09:54:32Z] [INFO] run uogtrlovk77xtoap initialised at /var/tmp/storage-lab/uogtrlovk77xtoap
+[2026-12-11T09:54:32Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/uogtrlovk77xtoap/img-6qyzhkel3q.img
+[2026-12-11T09:54:32Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:32Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pqidkzpii -- /var/tmp/storage-lab/uogtrlovk77xtoap/img-6qyzhkel3q.img
+[2026-12-11T09:54:34Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:34Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/uogtrlovk77xtoap/img-6qyzhkel3q.img
+[2026-12-11T09:54:34Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:35Z] [INFO] MUTATE mkfs.ext4 -q -L f2ihmhcss64 -U 8fd4fba3-7f75-4868-b074-4fefbbc42bc2 -- /dev/loop0p1
+[2026-12-11T09:54:35Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:35Z] [INFO] LAB-03 setup done: ext4 label=f2ihmhcss64 uuid=8fd4fba3-7f75-4868-b074-4fefbbc42bc2 on /dev/loop0p1
+[2026-12-11T09:54:35Z] [INFO] == lab03 setup exit=0
+[2026-12-11T09:54:35Z] [INFO] == lab03 verify (workdir /var/tmp/storage-lab/uogtrlovk77xtoap)
+== lab03 verify — run uogtrlovk77xtoap — 2026-12-11T09:54:35Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  blkid TYPE (= ext4)
+PASS  blkid LABEL equals registry (= f2ihmhcss64)
+PASS  blkid UUID equals registry (= 8fd4fba3-7f75-4868-b074-4fefbbc42bc2)
+   dumpe2fs: block size=4096 block count=130811 inode count=130816 state=clean
+PASS  filesystem state is clean (= clean)
+PASS  superblock magic is ext2/3/4 (0xEF53) (= 0xEF53)
+PASS  superblock UUID equals registry (= 8fd4fba3-7f75-4868-b074-4fefbbc42bc2)
+PASS  inode table exists (inode count > 0)
+PASS  filesystem is not mounted anywhere (= )
+RESULT: PASS (8/8)
+[2026-12-11T09:54:35Z] [INFO] == lab03 verify exit=0
+[2026-12-11T09:54:35Z] [INFO] == lab03 cleanup (workdir /var/tmp/storage-lab/uogtrlovk77xtoap)
+[2026-12-11T09:54:35Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/uogtrlovk77xtoap/facts.json
+[2026-12-11T09:54:35Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:35Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:54:35Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:35Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/uogtrlovk77xtoap/img-6qyzhkel3q.img
+[2026-12-11T09:54:35Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:36Z] [INFO] cleanup complete for run uogtrlovk77xtoap
+[2026-12-11T09:54:36Z] [INFO] == lab03 cleanup exit=0
+[2026-12-11T09:54:36Z] [INFO] report: /home/user/linux-storage/logs/lab03-uogtrlovk77xtoap-20261211T095432Z.report.txt
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab04 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:36Z] [INFO] == lab04 setup (workdir /var/tmp/storage-lab/alpne7ngcv4csl53)
+[2026-12-11T09:54:36Z] [INFO] run alpne7ngcv4csl53 initialised at /var/tmp/storage-lab/alpne7ngcv4csl53
+[2026-12-11T09:54:36Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/alpne7ngcv4csl53/img-qegccd2pve.img
+[2026-12-11T09:54:36Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:36Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pmjdhtcy2 -- /var/tmp/storage-lab/alpne7ngcv4csl53/img-qegccd2pve.img
+[2026-12-11T09:54:37Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:37Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/alpne7ngcv4csl53/img-qegccd2pve.img
+[2026-12-11T09:54:37Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:38Z] [INFO] MUTATE mkfs.ext4 -q -L f36h3zaidhm -U 6835b71c-f727-4daa-ad79-52cda4f95ec2 -- /dev/loop0p1
+[2026-12-11T09:54:38Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:38Z] [INFO] MUTATE mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop0p1 /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:38Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:39Z] [INFO] MUTATE mount -o remount\,ro\,nodev\,nosuid\,noexec -- /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:39Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:39Z] [INFO] MUTATE mount -o remount\,rw\,nodev\,nosuid\,noexec -- /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:39Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:39Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:39Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:39Z] [INFO] MUTATE mount --fstab /var/tmp/storage-lab/alpne7ngcv4csl53/fstab-bqzipra.lab --target /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:39Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:39Z] [INFO] LAB-04 setup done: /dev/loop0p1 mounted ro from lab fstab copy at /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:39Z] [INFO] == lab04 setup exit=0
+[2026-12-11T09:54:39Z] [INFO] == lab04 verify (workdir /var/tmp/storage-lab/alpne7ngcv4csl53)
+== lab04 verify — run alpne7ngcv4csl53 — 2026-12-11T09:54:39Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  findmnt source is our partition (= /dev/loop0p1)
+PASS  findmnt target is the lab dir (= /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7)
+PASS  findmnt fstype (= ext4)
+   options: ro,nosuid,nodev,noexec,noatime
+PASS  mount option 'ro' active (from the lab fstab copy)
+PASS  mount option 'nodev' active (from the lab fstab copy)
+PASS  mount option 'nosuid' active (from the lab fstab copy)
+PASS  mount option 'noexec' active (from the lab fstab copy)
+PASS  mount option 'noatime' active (from the lab fstab copy)
+PASS  write on the ro mount is refused (live check)
+   recorded ro error during setup: sh: 1: cannot create /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7/ro-probe: Read-only file system
+PASS  setup's ro experiment failed with EROFS
+PASS  data written while rw survives remount/umount/mount (= 5781fc5ba896aef6eabd288e0020a95853b2c262fc04bc87a1b2349a81b00a68)
+   findmnt --verify --tab-file: rc=0 Success, no errors or warnings detected 
+PASS  findmnt --verify accepts the lab fstab copy (= 0)
+PASS  setup-time verify of the lab fstab copy (= 0)
+PASS  /etc/fstab unchanged (sha256) (= a6b093c9916c6c54e5d634d3689f1a0132e14cce0b8e50ff445da8e85acfbd17)
+PASS  lab UUID is not in /etc/fstab
+RESULT: PASS (15/15)
+[2026-12-11T09:54:40Z] [INFO] == lab04 verify exit=0
+[2026-12-11T09:54:40Z] [INFO] == lab04 cleanup (workdir /var/tmp/storage-lab/alpne7ngcv4csl53)
+[2026-12-11T09:54:40Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:40Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:40Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/alpne7ngcv4csl53/fstab-bqzipra.lab
+[2026-12-11T09:54:40Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:40Z] [INFO] MUTATE rmdir -- /var/tmp/storage-lab/alpne7ngcv4csl53/m-silx2dx7
+[2026-12-11T09:54:40Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:40Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:54:40Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:40Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/alpne7ngcv4csl53/img-qegccd2pve.img
+[2026-12-11T09:54:40Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:40Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/alpne7ngcv4csl53/facts.json
+[2026-12-11T09:54:40Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:40Z] [INFO] cleanup complete for run alpne7ngcv4csl53
+[2026-12-11T09:54:40Z] [INFO] == lab04 cleanup exit=0
+[2026-12-11T09:54:40Z] [INFO] report: /home/user/linux-storage/logs/lab04-alpne7ngcv4csl53-20261211T095436Z.report.txt
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab05 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:40Z] [INFO] == lab05 setup (workdir /var/tmp/storage-lab/5kevmt5robzjchgc)
+[2026-12-11T09:54:41Z] [INFO] run 5kevmt5robzjchgc initialised at /var/tmp/storage-lab/5kevmt5robzjchgc
+[2026-12-11T09:54:41Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/5kevmt5robzjchgc/img-l3ddncqocm.img
+[2026-12-11T09:54:41Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:41Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pgacobjel -- /var/tmp/storage-lab/5kevmt5robzjchgc/img-l3ddncqocm.img
+[2026-12-11T09:54:42Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:42Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/5kevmt5robzjchgc/img-l3ddncqocm.img
+[2026-12-11T09:54:42Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:43Z] [INFO] MUTATE mkfs.ext4 -q -L fvriykcqgge -U 399823f3-cd6a-4b80-aa2b-485b83ce1ba1 -- /dev/loop0p1
+[2026-12-11T09:54:43Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:43Z] [INFO] MUTATE mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop0p1 /var/tmp/storage-lab/5kevmt5robzjchgc/m-t3lyrcy2
+[2026-12-11T09:54:43Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:43Z] [INFO] LAB-05 setup done: A=345273 B=672232 C=635083 groups ga=896126 gs=598308 (numeric only)
+[2026-12-11T09:54:43Z] [INFO] == lab05 setup exit=0
+[2026-12-11T09:54:43Z] [INFO] == lab05 verify (workdir /var/tmp/storage-lab/5kevmt5robzjchgc)
+== lab05 verify — run 5kevmt5robzjchgc — 2026-12-11T09:54:44Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  uid 345273 has no account (numeric-only identity)
+PASS  uid 672232 has no account (numeric-only identity)
+PASS  uid 635083 has no account (numeric-only identity)
+   access matrix (op r=read w=write x=search/exec):
+PASS  A r private (= yes)
+PASS  A w private (= yes)
+PASS  B r private (= no)
+PASS  C r private (= no)
+PASS  A w shared (= yes)
+PASS  B w shared (= yes)
+PASS  B x shared (= yes)
+PASS  C r shared (= no)
+PASS  C w shared (= no)
+PASS  A w public.txt (= yes)
+PASS  B r public.txt (= yes)
+PASS  B w public.txt (= no)
+PASS  C r public.txt (= yes)
+PASS  C w public.txt (= no)
+PASS  umask 027 -> new file mode 640 (= 640)
+PASS  umask 077 -> new file mode 600 (= 600)
+PASS  setgid dir: B's new file inherits group gs (= 598308)
+PASS  shared dir mode is 2770 (setgid) (= 2770)
+PASS  C r acl (= yes)
+PASS  C x acl (= yes)
+PASS  C w acl (= no)
+PASS  B r acl (= no)
+PASS  C r acl/doc.txt (= yes)
+PASS  C w acl/doc.txt (= no)
+PASS  B r acl/doc.txt (= no)
+   getfacl acl/doc.txt: user::rw- user:635083:r-- group::--- mask::r-- other::--- 
+PASS  ACL entry user:635083:r-- present
+PASS  ACL mask entry present
+PASS  ls shows '+' for a file with an ACL
+RESULT: PASS (31/31)
+[2026-12-11T09:54:44Z] [INFO] == lab05 verify exit=0
+[2026-12-11T09:54:44Z] [INFO] == lab05 cleanup (workdir /var/tmp/storage-lab/5kevmt5robzjchgc)
+[2026-12-11T09:54:44Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/5kevmt5robzjchgc/m-t3lyrcy2
+[2026-12-11T09:54:44Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:44Z] [INFO] MUTATE rmdir -- /var/tmp/storage-lab/5kevmt5robzjchgc/m-t3lyrcy2
+[2026-12-11T09:54:44Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:44Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/5kevmt5robzjchgc/facts.json
+[2026-12-11T09:54:44Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:44Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:54:44Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:44Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/5kevmt5robzjchgc/img-l3ddncqocm.img
+[2026-12-11T09:54:44Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:45Z] [INFO] cleanup complete for run 5kevmt5robzjchgc
+[2026-12-11T09:54:45Z] [INFO] == lab05 cleanup exit=0
+[2026-12-11T09:54:45Z] [INFO] report: /home/user/linux-storage/logs/lab05-5kevmt5robzjchgc-20261211T095440Z.report.txt
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab06 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:45Z] [INVALID/PREREQ] preflight refused (run ./scripts/preflight.sh --lab lab06 for details)
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab07 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:45Z] [INVALID/PREREQ] preflight refused (run ./scripts/preflight.sh --lab lab07 for details)
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab08 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:45Z] [INFO] == lab08 setup (workdir /var/tmp/storage-lab/p2i7ie755jq53n6c)
+[2026-12-11T09:54:45Z] [INFO] run p2i7ie755jq53n6c initialised at /var/tmp/storage-lab/p2i7ie755jq53n6c
+[2026-12-11T09:54:45Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/p2i7ie755jq53n6c/img-nb4uwmt4um.img
+[2026-12-11T09:54:45Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:45Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pcakhxjlj -- /var/tmp/storage-lab/p2i7ie755jq53n6c/img-nb4uwmt4um.img
+[2026-12-11T09:54:46Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:46Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/p2i7ie755jq53n6c/img-nb4uwmt4um.img
+[2026-12-11T09:54:46Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:47Z] [INFO] MUTATE mkfs.ext4 -q -L fwirkuyqxki -U da5d5d9e-db0d-45b9-8df2-2472c7003a1b -- /dev/loop0p1
+[2026-12-11T09:54:47Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:47Z] [INFO] MUTATE mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop0p1 /var/tmp/storage-lab/p2i7ie755jq53n6c/m-ddtra5qw
+[2026-12-11T09:54:47Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:48Z] [INFO] LAB-08 setup done: backup=/var/tmp/storage-lab/p2i7ie755jq53n6c/backup-ryo4lbq.tar restore=/var/tmp/storage-lab/p2i7ie755jq53n6c/restore-pfshg7a
+[2026-12-11T09:54:48Z] [INFO] == lab08 setup exit=0
+[2026-12-11T09:54:48Z] [INFO] == lab08 verify (workdir /var/tmp/storage-lab/p2i7ie755jq53n6c)
+== lab08 verify — run p2i7ie755jq53n6c — 2026-12-11T09:54:48Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  backup archive unchanged since it was made (sha256) (= a5f7df20988666852d5d8c26e106c07e29d4afbf30436224311603aa94078231)
+PASS  source still matches the saved manifest (= e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./empty.txt
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./notes.txt
+9782dec41cedcfb491cb39caa8115226aa194b8fe7d204b29f599f9ff009f7bd  ./random.bin
+2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74  ./sparse.img
+f706a0028e5c338878824299d9eedd036490939a3ef1803447d576ff9e208d34  ./sub/deep/nested.bin
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./sub/hardlink-notes
+97e89a6aeab50862a77a0192293b9aa5c677ee7f31b84e65a7cc922c847d844f  ./sub/owned.txt)
+PASS  restored tree matches the saved manifest (names + sha256) (= e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./empty.txt
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./notes.txt
+9782dec41cedcfb491cb39caa8115226aa194b8fe7d204b29f599f9ff009f7bd  ./random.bin
+2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74  ./sparse.img
+f706a0028e5c338878824299d9eedd036490939a3ef1803447d576ff9e208d34  ./sub/deep/nested.bin
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./sub/hardlink-notes
+97e89a6aeab50862a77a0192293b9aa5c677ee7f31b84e65a7cc922c847d844f  ./sub/owned.txt)
+   files in manifest: 7
+PASS  restored metadata (type/mode/uid/gid/link target/link count/size) matches (= empty.txt|f|600|0|0||1|0
+link-to-notes|l|777|0|0|notes.txt|1|9
+notes.txt|f|600|0|0||2|28
+random.bin|f|640|0|0||1|1048576
+sparse.img|f|600|0|0||1|8388608
+sub/deep/nested.bin|f|600|0|0||1|4096
+sub/deep|d|750|0|0||2|4096
+sub/hardlink-notes|f|600|0|0||2|28
+sub/owned.txt|f|640|862751|869875||1|22
+sub|d|750|0|0||3|4096
+|d|750|0|0||3|4096)
+PASS  restored ACLs match (= # file: .
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::---
+
+# file: ./empty.txt
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./notes.txt
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./random.bin
+# owner: 0
+# group: 0
+user::rw-
+user:862751:r--
+group::---
+mask::r--
+other::---
+
+# file: ./sparse.img
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./sub
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::---
+
+# file: ./sub/deep
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::---
+
+# file: ./sub/deep/nested.bin
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./sub/hardlink-notes
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./sub/owned.txt
+# owner: 862751
+# group: 869875
+user::rw-
+group::r--
+other::---)
+PASS  symlink restored as a symlink to notes.txt (= notes.txt)
+PASS  hard link restored (same inode as notes.txt) (= 516490)
+PASS  owner of sub/owned.txt kept as numeric uid (= 862751)
+PASS  sparse file restored sparse (allocated < 1 MiB)
+PASS  tar --diff: archive vs live source shows no differences (= 0)
+PASS  restore lives on a different filesystem than the source (independent copy)
+RESULT: PASS (11/11)
+[2026-12-11T09:54:48Z] [INFO] == lab08 verify exit=0
+[2026-12-11T09:54:48Z] [INFO] == lab08 cleanup (workdir /var/tmp/storage-lab/p2i7ie755jq53n6c)
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -r --one-file-system --preserve-root=all -- /var/tmp/storage-lab/p2i7ie755jq53n6c/restore-pfshg7a
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/p2i7ie755jq53n6c/backup-ryo4lbq.tar
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/p2i7ie755jq53n6c/acl-btlqu2i.txt
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/p2i7ie755jq53n6c/meta-kihi4ci.txt
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/p2i7ie755jq53n6c/manifest-ktz7epa.sha256
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/p2i7ie755jq53n6c/m-ddtra5qw
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rmdir -- /var/tmp/storage-lab/p2i7ie755jq53n6c/m-ddtra5qw
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/p2i7ie755jq53n6c/facts.json
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:49Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/p2i7ie755jq53n6c/img-nb4uwmt4um.img
+[2026-12-11T09:54:49Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:50Z] [INFO] cleanup complete for run p2i7ie755jq53n6c
+[2026-12-11T09:54:50Z] [INFO] == lab08 cleanup exit=0
+[2026-12-11T09:54:50Z] [INFO] report: /home/user/linux-storage/logs/lab08-p2i7ie755jq53n6c-20261211T095445Z.report.txt
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab09 --confirm-disposable-vm --allow-container-in-vm
+[2026-12-11T09:54:50Z] [INFO] == lab09 setup (workdir /var/tmp/storage-lab/7tsyrzltfuxgr7xf)
+[2026-12-11T09:54:50Z] [INFO] run 7tsyrzltfuxgr7xf initialised at /var/tmp/storage-lab/7tsyrzltfuxgr7xf
+[2026-12-11T09:54:50Z] [INFO] MUTATE truncate -s 128M -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/img-tkpx5nyrlm.img
+[2026-12-11T09:54:50Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:50Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pdk63zmie -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/img-tkpx5nyrlm.img
+[2026-12-11T09:54:51Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:51Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/img-tkpx5nyrlm.img
+[2026-12-11T09:54:51Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:52Z] [INFO] MUTATE mkfs.ext4 -q -L fvxgfcacqae -U fd7b07b3-8755-45d7-9a14-1daa54194559 -N 1024 -m 0 -- /dev/loop0p1
+[2026-12-11T09:54:52Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:52Z] [INFO] MUTATE mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop0p1 /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb
+[2026-12-11T09:54:52Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:53Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb/s1-5vkyfta/blob-jtvm3ky.bin
+[2026-12-11T09:54:53Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:53Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb
+[2026-12-11T09:54:53Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:54Z] [INFO] MUTATE mount --fstab /var/tmp/storage-lab/7tsyrzltfuxgr7xf/fstab-qswzcaq.lab --target /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb
+[2026-12-11T09:54:54Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:54Z] [INFO] LAB-09 setup done: 5 scenarios recorded, fs back on /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb from the corrected lab fstab
+[2026-12-11T09:54:54Z] [INFO] == lab09 setup exit=0
+[2026-12-11T09:54:54Z] [INFO] == lab09 verify (workdir /var/tmp/storage-lab/7tsyrzltfuxgr7xf)
+== lab09 verify — run 7tsyrzltfuxgr7xf — 2026-12-11T09:54:54Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+-- S1 full disk
+PASS  write failed (non-zero exit)
+PASS  kernel said ENOSPC
+PASS  df Use% reached 100 (= 100)
+PASS  du -x -d1 pointed at the scenario dir as the largest (= /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb/s1-5vkyfta)
+PASS  largest file inside it is the blob (= /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb/s1-5vkyfta/blob-jtvm3ky.bin)
+PASS  after removing the blob Use% < 20
+-- S2 inode exhaustion
+PASS  create failed (non-zero exit)
+PASS  kernel said ENOSPC
+PASS  df -i IUse% reached 100 (= 100)
+PASS  while blocks were still free (Use% < 50)
+PASS  after cleanup IUse% < 10
+-- S3 permission denied
+PASS  reader was refused before the fix
+PASS  error was EACCES
+PASS  namei showed the 0700 directory as the cause
+PASS  reader succeeds after the fix (= 0)
+PASS  fix holds now (live re-check as the reader) (= 0)
+PASS  fix stays least-privilege: reader still cannot write (fs is ro now, and dir is 0750)
+PASS  the other dir mode is exactly 0750 (= 750)
+-- S4 wrong UUID
+PASS  findmnt --verify flagged the wrong-UUID copy
+PASS  lab refused to mount from the wrong-UUID copy (safety exit 3) (= 3)
+PASS  blkid gave the real UUID (= fd7b07b3-8755-45d7-9a14-1daa54194559)
+PASS  corrected copy verifies (= 0)
+PASS  fs mounted again from the corrected copy (= /dev/loop0p1)
+-- S5 fsck
+PASS  fsck refused while mounted (safety exit 3) (= 3)
+PASS  e2fsck -n -f on the unmounted fs: exit 0 (= 0)
+PASS  e2fsck ran read-only (-n): output shows the 5 passes
+RESULT: PASS (26/26)
+[2026-12-11T09:54:55Z] [INFO] == lab09 verify exit=0
+[2026-12-11T09:54:55Z] [INFO] == lab09 cleanup (workdir /var/tmp/storage-lab/7tsyrzltfuxgr7xf)
+[2026-12-11T09:54:55Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/fstab-qswzcaq.lab
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/fstab-ntsruci.lab
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] MUTATE rmdir -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/m-cdkodpsb
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/facts.json
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/7tsyrzltfuxgr7xf/img-tkpx5nyrlm.img
+[2026-12-11T09:54:55Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:55Z] [INFO] cleanup complete for run 7tsyrzltfuxgr7xf
+[2026-12-11T09:54:55Z] [INFO] == lab09 cleanup exit=0
+[2026-12-11T09:54:55Z] [INFO] report: /home/user/linux-storage/logs/lab09-7tsyrzltfuxgr7xf-20261211T095450Z.report.txt
+
+$ /home/user/linux-storage/labs/lab02/setup.sh --workdir /var/tmp/storage-lab/wfz3qesh3l4y5djf --confirm-disposable-vm
+[2026-12-11T09:54:56Z] [INFO] run wfz3qesh3l4y5djf initialised at /var/tmp/storage-lab/wfz3qesh3l4y5djf
+[2026-12-11T09:54:56Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/wfz3qesh3l4y5djf/img-ed7asdtrhy.img
+[2026-12-11T09:54:56Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:56Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pkvoozigv -- /var/tmp/storage-lab/wfz3qesh3l4y5djf/img-ed7asdtrhy.img
+[2026-12-11T09:54:57Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:57Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/wfz3qesh3l4y5djf/img-ed7asdtrhy.img
+[2026-12-11T09:54:57Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:58Z] [INFO] LAB-02 setup done: image=/var/tmp/storage-lab/wfz3qesh3l4y5djf/img-ed7asdtrhy.img loop=/dev/loop0 part=/dev/loop0p1
+
+$ /home/user/linux-storage/labs/lab09/setup.sh --workdir /var/tmp/storage-lab/jymgwqzfw3c65ath --confirm-disposable-vm
+[2026-12-11T09:54:58Z] [INFO] run jymgwqzfw3c65ath initialised at /var/tmp/storage-lab/jymgwqzfw3c65ath
+[2026-12-11T09:54:58Z] [INFO] MUTATE truncate -s 128M -- /var/tmp/storage-lab/jymgwqzfw3c65ath/img-7o364u2khe.img
+[2026-12-11T09:54:58Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:58Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pyggd24pm -- /var/tmp/storage-lab/jymgwqzfw3c65ath/img-7o364u2khe.img
+[2026-12-11T09:54:59Z] [INFO] MUTATE rc=0
+[2026-12-11T09:54:59Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/jymgwqzfw3c65ath/img-7o364u2khe.img
+[2026-12-11T09:54:59Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:00Z] [INFO] MUTATE mkfs.ext4 -q -L f3coyzl36ye -U 64660fd1-b7f4-49e3-80ff-63839f1fbacd -N 1024 -m 0 -- /dev/loop1p1
+[2026-12-11T09:55:00Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:00Z] [INFO] MUTATE mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop1p1 /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r
+[2026-12-11T09:55:00Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:01Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r/s1-ovyd3ca/blob-olrnntq.bin
+[2026-12-11T09:55:01Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:01Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r
+[2026-12-11T09:55:01Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:02Z] [INFO] MUTATE mount --fstab /var/tmp/storage-lab/jymgwqzfw3c65ath/fstab-7qt7cjy.lab --target /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r
+[2026-12-11T09:55:02Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:02Z] [INFO] LAB-09 setup done: 5 scenarios recorded, fs back on /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r from the corrected lab fstab
+
+$ /home/user/linux-storage/labs/lab02/verify.sh --workdir /var/tmp/storage-lab/wfz3qesh3l4y5djf --confirm-disposable-vm
+== lab02 verify — run wfz3qesh3l4y5djf — 2026-12-11T09:55:02Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  loop /dev/loop0 is backed by our image (path+inode+device match)
+PASS  image size is 512 MiB = 536870912 bytes (not 512 MB = 512000000) (= 536870912)
+   sgdisk -p (read from the image file):
+     
+     Number  Start (sector)    End (sector)  Size       Code  Name
+        1            2048         1048542   511.0 MiB   8300  pkvoozigv
+PASS  image holds exactly one GPT partition (= 1)
+PASS  partition starts at sector 2048 (1 MiB alignment) (= 2048)
+PASS  partition type code is 8300 (Linux filesystem) (= 8300)
+PASS  partition name matches the random name we wrote (= pkvoozigv)
+PASS  lsblk -J shows the partition as child of our loop (= /dev/loop0p1)
+PASS  child type is part (= part)
+PASS  child's parent kernel name is our loop (= loop0)
+PASS  kernel partition size equals table size ((last-first+1)*512) (= 535805440)
+PASS  PARTUUID probed on the partition device equals the GUID in the image (= 17935412-7345-4efb-85bc-6d44dc8abc77)
+   sectors: logical=512 physical=512
+PASS  registry ownership chain image->loop->partition verified
+RESULT: PASS (12/12)
+
+$ /home/user/linux-storage/labs/lab09/verify.sh --workdir /var/tmp/storage-lab/jymgwqzfw3c65ath --confirm-disposable-vm
+== lab09 verify — run jymgwqzfw3c65ath — 2026-12-11T09:55:02Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+-- S1 full disk
+PASS  write failed (non-zero exit)
+PASS  kernel said ENOSPC
+PASS  df Use% reached 100 (= 100)
+PASS  du -x -d1 pointed at the scenario dir as the largest (= /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r/s1-ovyd3ca)
+PASS  largest file inside it is the blob (= /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r/s1-ovyd3ca/blob-olrnntq.bin)
+PASS  after removing the blob Use% < 20
+-- S2 inode exhaustion
+PASS  create failed (non-zero exit)
+PASS  kernel said ENOSPC
+PASS  df -i IUse% reached 100 (= 100)
+PASS  while blocks were still free (Use% < 50)
+PASS  after cleanup IUse% < 10
+-- S3 permission denied
+PASS  reader was refused before the fix
+PASS  error was EACCES
+PASS  namei showed the 0700 directory as the cause
+PASS  reader succeeds after the fix (= 0)
+PASS  fix holds now (live re-check as the reader) (= 0)
+PASS  fix stays least-privilege: reader still cannot write (fs is ro now, and dir is 0750)
+PASS  the other dir mode is exactly 0750 (= 750)
+-- S4 wrong UUID
+PASS  findmnt --verify flagged the wrong-UUID copy
+PASS  lab refused to mount from the wrong-UUID copy (safety exit 3) (= 3)
+PASS  blkid gave the real UUID (= 64660fd1-b7f4-49e3-80ff-63839f1fbacd)
+PASS  corrected copy verifies (= 0)
+PASS  fs mounted again from the corrected copy (= /dev/loop1p1)
+-- S5 fsck
+PASS  fsck refused while mounted (safety exit 3) (= 3)
+PASS  e2fsck -n -f on the unmounted fs: exit 0 (= 0)
+PASS  e2fsck ran read-only (-n): output shows the 5 passes
+RESULT: PASS (26/26)
+
+$ /home/user/linux-storage/labs/lab02/cleanup.sh --workdir /var/tmp/storage-lab/wfz3qesh3l4y5djf --confirm-disposable-vm
+[2026-12-11T09:55:03Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/wfz3qesh3l4y5djf/facts.json
+[2026-12-11T09:55:03Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:03Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:55:03Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:03Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/wfz3qesh3l4y5djf/img-ed7asdtrhy.img
+[2026-12-11T09:55:03Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:03Z] [INFO] cleanup complete for run wfz3qesh3l4y5djf
+
+$ /home/user/linux-storage/labs/lab09/cleanup.sh --workdir /var/tmp/storage-lab/jymgwqzfw3c65ath --confirm-disposable-vm
+[2026-12-11T09:55:04Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jymgwqzfw3c65ath/fstab-7qt7cjy.lab
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jymgwqzfw3c65ath/fstab-i76qvly.lab
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE rmdir -- /var/tmp/storage-lab/jymgwqzfw3c65ath/m-rtpfsw3r
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jymgwqzfw3c65ath/facts.json
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE losetup --detach /dev/loop1
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jymgwqzfw3c65ath/img-7o364u2khe.img
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] cleanup complete for run jymgwqzfw3c65ath
+
+$ /home/user/linux-storage/labs/lab03/setup.sh --workdir /var/tmp/storage-lab/jsf7nbtdiys7hq5d --confirm-disposable-vm
+[2026-12-11T09:55:04Z] [INFO] run jsf7nbtdiys7hq5d initialised at /var/tmp/storage-lab/jsf7nbtdiys7hq5d
+[2026-12-11T09:55:04Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/jsf7nbtdiys7hq5d/img-hpo65enfwa.img
+[2026-12-11T09:55:04Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:04Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:py6gly4mw -- /var/tmp/storage-lab/jsf7nbtdiys7hq5d/img-hpo65enfwa.img
+[2026-12-11T09:55:05Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:05Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/jsf7nbtdiys7hq5d/img-hpo65enfwa.img
+[2026-12-11T09:55:05Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:07Z] [INFO] MUTATE mkfs.ext4 -q -L fsvjtvajoty -U 5e37474c-f259-443e-b1b3-75395bcd57c2 -- /dev/loop0p1
+[2026-12-11T09:55:07Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:07Z] [INFO] LAB-03 setup done: ext4 label=fsvjtvajoty uuid=5e37474c-f259-443e-b1b3-75395bcd57c2 on /dev/loop0p1
+
+$ /home/user/linux-storage/labs/lab03/cleanup.sh --workdir /var/tmp/storage-lab/jsf7nbtdiys7hq5d --confirm-disposable-vm
+[2026-12-11T09:55:07Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jsf7nbtdiys7hq5d/facts.json
+[2026-12-11T09:55:07Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:07Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:55:07Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:07Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/jsf7nbtdiys7hq5d/img-hpo65enfwa.img
+[2026-12-11T09:55:07Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:07Z] [INFO] cleanup complete for run jsf7nbtdiys7hq5d
+
+$ /home/user/linux-storage/labs/lab03/cleanup.sh --workdir /var/tmp/storage-lab/jsf7nbtdiys7hq5d --confirm-disposable-vm
+[2026-12-11T09:55:07Z] [INFO] nothing to clean for run jsf7nbtdiys7hq5d (no registry, no workdir)
+
+$ /home/user/linux-storage/labs/lab04/setup.sh --workdir /var/tmp/storage-lab/gt7exrjwivwdtnp4 --confirm-disposable-vm
+[2026-12-11T09:55:07Z] [INFO] run gt7exrjwivwdtnp4 initialised at /var/tmp/storage-lab/gt7exrjwivwdtnp4
+[2026-12-11T09:55:07Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/img-kh6qmilcni.img
+[2026-12-11T09:55:07Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:07Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pd4kyj3mo -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/img-kh6qmilcni.img
+[2026-12-11T09:55:08Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:09Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/img-kh6qmilcni.img
+[2026-12-11T09:55:09Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:10Z] [INFO] MUTATE mkfs.ext4 -q -L fbuf3344jzy -U 35751c98-6cda-4245-b786-9179e1b78c6b -- /dev/loop0p1
+[2026-12-11T09:55:10Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:10Z] [INFO] MUTATE mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop0p1 /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:10Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:10Z] [INFO] MUTATE mount -o remount\,ro\,nodev\,nosuid\,noexec -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:10Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:10Z] [INFO] MUTATE mount -o remount\,rw\,nodev\,nosuid\,noexec -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:10Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:10Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:10Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:11Z] [INFO] MUTATE mount --fstab /var/tmp/storage-lab/gt7exrjwivwdtnp4/fstab-td4qmnq.lab --target /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:11Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:11Z] [INFO] LAB-04 setup done: /dev/loop0p1 mounted ro from lab fstab copy at /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+
+$ /home/user/linux-storage/labs/lab04/cleanup.sh --workdir /var/tmp/storage-lab/gt7exrjwivwdtnp4 --confirm-disposable-vm
+[2026-12-11T09:55:12Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+umount: /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf: target is busy.
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=32
+[2026-12-11T09:55:12Z] [WARN] umount failed (busy?) for /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf — not forcing; state kept for documented intervention
+[2026-12-11T09:55:12Z] [CLEANUP-INCOMPLETE] cleanup incomplete; state kept at /var/tmp/storage-lab/gt7exrjwivwdtnp4/.state/registry.json. Resolve the busy resource and re-run cleanup.
+
+$ /home/user/linux-storage/labs/lab04/cleanup.sh --workdir /var/tmp/storage-lab/gt7exrjwivwdtnp4 --confirm-disposable-vm
+[2026-12-11T09:55:12Z] [INFO] MUTATE umount -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:12Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/fstab-td4qmnq.lab
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:12Z] [INFO] MUTATE rmdir -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/m-otn554cf
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:12Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:12Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/img-kh6qmilcni.img
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:12Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/gt7exrjwivwdtnp4/facts.json
+[2026-12-11T09:55:12Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:12Z] [INFO] cleanup complete for run gt7exrjwivwdtnp4
+
+$ /home/user/linux-storage/labs/lab03/setup.sh --workdir /var/tmp/storage-lab/3l555j3d5f6r72gx --confirm-disposable-vm
+[2026-12-11T09:55:12Z] [SAFETY-REFUSAL] symlink in path refused: /var/tmp/storage-lab/3l555j3d5f6r72gx
+
+$ /home/user/linux-storage/labs/lab03/setup.sh --confirm-disposable-vm --workdir /dev/loop0
+[2026-12-11T09:55:12Z] [SAFETY-REFUSAL] raw block devices are never accepted: /dev/loop0
+
+$ /home/user/linux-storage/labs/lab02/setup.sh --confirm-disposable-vm --device /dev/vda
+[2026-12-11T09:55:12Z] [SAFETY-REFUSAL] raw block devices are never accepted: --device
+
+$ /home/user/linux-storage/labs/lab03/setup.sh --workdir /var/tmp/storage-lab/isbtih74drcxmevr --confirm-disposable-vm
+[2026-12-11T09:55:13Z] [INFO] run isbtih74drcxmevr initialised at /var/tmp/storage-lab/isbtih74drcxmevr
+[2026-12-11T09:55:13Z] [INFO] MUTATE truncate -s 512M -- /var/tmp/storage-lab/isbtih74drcxmevr/img-6vmuirzha4.img
+[2026-12-11T09:55:13Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:13Z] [INFO] MUTATE sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:p4whvod2a -- /var/tmp/storage-lab/isbtih74drcxmevr/img-6vmuirzha4.img
+[2026-12-11T09:55:14Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:14Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/isbtih74drcxmevr/img-6vmuirzha4.img
+[2026-12-11T09:55:14Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:15Z] [INFO] MUTATE mkfs.ext4 -q -L f7zwarc4uuy -U 8ed2b3e8-a7c8-4cbc-a74c-25c0eb96a1f1 -- /dev/loop0p1
+[2026-12-11T09:55:15Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:15Z] [INFO] LAB-03 setup done: ext4 label=f7zwarc4uuy uuid=8ed2b3e8-a7c8-4cbc-a74c-25c0eb96a1f1 on /dev/loop0p1
+
+$ /home/user/linux-storage/labs/lab03/verify.sh --workdir /var/tmp/storage-lab/isbtih74drcxmevr --confirm-disposable-vm
+== lab03 verify — run isbtih74drcxmevr — 2026-12-11T09:55:15Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+[2026-12-11T09:55:15Z] [SAFETY-REFUSAL] loop /dev/loop0 backing file does not match registry (fail closed)
+
+$ /home/user/linux-storage/labs/lab03/cleanup.sh --workdir /var/tmp/storage-lab/isbtih74drcxmevr --confirm-disposable-vm
+[2026-12-11T09:55:15Z] [SAFETY-REFUSAL] loop /dev/loop0 backing file does not match registry (fail closed)
+
+$ /home/user/linux-storage/labs/lab03/cleanup.sh --workdir /var/tmp/storage-lab/isbtih74drcxmevr --confirm-disposable-vm
+[2026-12-11T09:55:16Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/isbtih74drcxmevr/facts.json
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:16Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:16Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/isbtih74drcxmevr/img-6vmuirzha4.img
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:16Z] [INFO] cleanup complete for run isbtih74drcxmevr
+
+$ /home/user/linux-storage/tests/integration/lvm-foreign.sh
+[2026-12-11T09:55:16Z] [INFO] run sfspz2nrff75eh6k initialised at /var/tmp/storage-lab/sfspz2nrff75eh6k
+[2026-12-11T09:55:16Z] [INFO] MUTATE truncate -s 64M -- /var/tmp/storage-lab/sfspz2nrff75eh6k/img-67r5qgpbiu.img
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:16Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/sfspz2nrff75eh6k/img-67r5qgpbiu.img
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:16Z] [INFO] MUTATE pvcreate -q --devices /dev/loop0 -- /dev/loop0
+  Physical volume "/dev/loop0" successfully created.
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:16Z] [INFO] MUTATE vgcreate -q --devices /dev/loop0 -- g2gsls37u34 /dev/loop0
+  Volume group "g2gsls37u34" successfully created
+[2026-12-11T09:55:16Z] [INFO] MUTATE rc=0
+PASS  owned VG g2gsls37u34 on /dev/loop0 accepted
+[2026-12-11T09:55:17Z] [INFO] MUTATE truncate -s 64M -- /var/tmp/storage-lab/sfspz2nrff75eh6k/img-64zwbgo5oi.img
+[2026-12-11T09:55:17Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:17Z] [INFO] MUTATE losetup --find --show --partscan -- /var/tmp/storage-lab/sfspz2nrff75eh6k/img-64zwbgo5oi.img
+[2026-12-11T09:55:17Z] [INFO] MUTATE rc=0
+  Physical volume "/dev/loop1" successfully created.
+  Volume group "g2gsls37u34" successfully extended
+PASS  VG with foreign PV refused (rc 3)
+PASS  lvcreate refused before running (rc 3)
+PASS  no lvcreate mutator call was made
+PASS  cleanup refused while VG holds a foreign PV (rc 3)
+PASS  nothing was removed by the refused cleanup (VG still has 2 PVs)
+  Removed "/dev/loop1" from volume group "g2gsls37u34"
+  Labels on physical volume "/dev/loop1" successfully wiped.
+[2026-12-11T09:55:19Z] [INFO] MUTATE losetup --detach /dev/loop1
+[2026-12-11T09:55:19Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:19Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/sfspz2nrff75eh6k/img-64zwbgo5oi.img
+[2026-12-11T09:55:19Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:19Z] [INFO] MUTATE vgremove -q -y --devices /dev/loop0 -- g2gsls37u34
+  Volume group "g2gsls37u34" successfully removed
+[2026-12-11T09:55:19Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:19Z] [INFO] MUTATE pvremove -q -y --devices /dev/loop0 -- /dev/loop0
+  Labels on physical volume "/dev/loop0" successfully wiped.
+[2026-12-11T09:55:19Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:19Z] [INFO] MUTATE losetup --detach /dev/loop0
+[2026-12-11T09:55:19Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:19Z] [INFO] MUTATE rm -- /var/tmp/storage-lab/sfspz2nrff75eh6k/img-67r5qgpbiu.img
+[2026-12-11T09:55:19Z] [INFO] MUTATE rc=0
+[2026-12-11T09:55:19Z] [INFO] cleanup complete for run sfspz2nrff75eh6k
+PASS  cleanup succeeds once only owned PVs remain
+PASS  workdir removed
+PASS  no loop left for the run
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab01 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:19Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:19Z] [INFO] == lab01 setup (workdir /var/tmp/storage-lab/lhgxeahpj6as7tf5)
+[dry-run] would create /var/tmp/storage-lab/lhgxeahpj6as7tf5 (mode 700) and registry
+[dry-run] would run: mkdir -m 700 -- /var/tmp/storage-lab/lhgxeahpj6as7tf5/obs-rjnvtwy
+[dry-run] would run: truncate -s 64M -- /var/tmp/storage-lab/lhgxeahpj6as7tf5/obs-rjnvtwy/sparse.bin
+[dry-run] would run: sh -c head\ -c\ 4194304\ /dev/urandom\ \>\"\$1\" sh /var/tmp/storage-lab/lhgxeahpj6as7tf5/obs-rjnvtwy/dense.bin
+[dry-run] would run: mkdir -m 700 -- /var/tmp/storage-lab/lhgxeahpj6as7tf5/obs-rjnvtwy/many
+[2026-12-11T09:55:19Z] [INFO] LAB-01 setup done (read-only lab: nothing on any block device was changed)
+[2026-12-11T09:55:19Z] [INFO] == lab01 setup exit=0
+[2026-12-11T09:55:19Z] [INFO] == lab01 verify (workdir /var/tmp/storage-lab/lhgxeahpj6as7tf5)
+[dry-run] lab01 verify would validate /var/tmp/storage-lab/lhgxeahpj6as7tf5/.state/registry.json and run read-only checks
+[2026-12-11T09:55:19Z] [INFO] == lab01 verify exit=0
+[2026-12-11T09:55:19Z] [INFO] == lab01 cleanup (workdir /var/tmp/storage-lab/lhgxeahpj6as7tf5)
+[dry-run] lab01 cleanup would validate /var/tmp/storage-lab/lhgxeahpj6as7tf5/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:19Z] [INFO] == lab01 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab02 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:20Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:20Z] [INFO] == lab02 setup (workdir /var/tmp/storage-lab/a7wewrqdsjf3pixj)
+[dry-run] would create /var/tmp/storage-lab/a7wewrqdsjf3pixj (mode 700) and registry
+[dry-run] would run: truncate -s 512M -- /var/tmp/storage-lab/a7wewrqdsjf3pixj/img-\<random\>.img
+[dry-run] would run: sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pijwmucen -- /var/tmp/storage-lab/a7wewrqdsjf3pixj/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/a7wewrqdsjf3pixj/img-\<random\>.img
+[dry-run] would run: partprobe -s -- /dev/loop\<N\>
+[2026-12-11T09:55:20Z] [INFO] LAB-02 setup done: image=/var/tmp/storage-lab/a7wewrqdsjf3pixj/img-<random>.img loop=/dev/loop<N> part=/dev/loop<N>p1
+[2026-12-11T09:55:20Z] [INFO] == lab02 setup exit=0
+[2026-12-11T09:55:20Z] [INFO] == lab02 verify (workdir /var/tmp/storage-lab/a7wewrqdsjf3pixj)
+[dry-run] lab02 verify would validate /var/tmp/storage-lab/a7wewrqdsjf3pixj/.state/registry.json and run read-only checks
+[2026-12-11T09:55:20Z] [INFO] == lab02 verify exit=0
+[2026-12-11T09:55:20Z] [INFO] == lab02 cleanup (workdir /var/tmp/storage-lab/a7wewrqdsjf3pixj)
+[dry-run] lab02 cleanup would validate /var/tmp/storage-lab/a7wewrqdsjf3pixj/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:20Z] [INFO] == lab02 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab03 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:20Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:20Z] [INFO] == lab03 setup (workdir /var/tmp/storage-lab/fim3gotcafgw3d7t)
+[dry-run] would create /var/tmp/storage-lab/fim3gotcafgw3d7t (mode 700) and registry
+[dry-run] would run: truncate -s 512M -- /var/tmp/storage-lab/fim3gotcafgw3d7t/img-\<random\>.img
+[dry-run] would run: sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:poaovnj7k -- /var/tmp/storage-lab/fim3gotcafgw3d7t/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/fim3gotcafgw3d7t/img-\<random\>.img
+[dry-run] would run: partprobe -s -- /dev/loop\<N\>
+[dry-run] would run: mkfs.ext4 -q -L fh3sxmxyrru -U 5452a757-9f76-4582-ba74-c31791023a30 -- /dev/loop\<N\>p1
+[2026-12-11T09:55:20Z] [INFO] LAB-03 setup done: ext4 label=fh3sxmxyrru uuid=5452a757-9f76-4582-ba74-c31791023a30 on /dev/loop<N>p1
+[2026-12-11T09:55:20Z] [INFO] == lab03 setup exit=0
+[2026-12-11T09:55:20Z] [INFO] == lab03 verify (workdir /var/tmp/storage-lab/fim3gotcafgw3d7t)
+[dry-run] lab03 verify would validate /var/tmp/storage-lab/fim3gotcafgw3d7t/.state/registry.json and run read-only checks
+[2026-12-11T09:55:20Z] [INFO] == lab03 verify exit=0
+[2026-12-11T09:55:20Z] [INFO] == lab03 cleanup (workdir /var/tmp/storage-lab/fim3gotcafgw3d7t)
+[dry-run] lab03 cleanup would validate /var/tmp/storage-lab/fim3gotcafgw3d7t/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:20Z] [INFO] == lab03 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab04 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:20Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:20Z] [INFO] == lab04 setup (workdir /var/tmp/storage-lab/em2qrvl3vzjwefp2)
+[dry-run] would create /var/tmp/storage-lab/em2qrvl3vzjwefp2 (mode 700) and registry
+[dry-run] would run: truncate -s 512M -- /var/tmp/storage-lab/em2qrvl3vzjwefp2/img-\<random\>.img
+[dry-run] would run: sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pm24zcvgq -- /var/tmp/storage-lab/em2qrvl3vzjwefp2/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/em2qrvl3vzjwefp2/img-\<random\>.img
+[dry-run] would run: partprobe -s -- /dev/loop\<N\>
+[dry-run] would run: mkfs.ext4 -q -L fbds6qg4gsm -U c776c3f5-c774-4a4a-85c1-02b2cee756bb -- /dev/loop\<N\>p1
+[dry-run] would mkdir /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[dry-run] would run: mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop\<N\>p1 /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[dry-run] would run: sh -c head\ -c\ 65536\ /dev/urandom\ \>\"\$1\" sh /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv/note.bin
+[dry-run] would run: mount -o remount\,ro\,nodev\,nosuid\,noexec -- /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[dry-run] would run: mount -o remount\,rw\,nodev\,nosuid\,noexec -- /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[dry-run] would run: umount -- /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[dry-run] would render /var/tmp/storage-lab/em2qrvl3vzjwefp2/fstab-prcwiby.lab from fixtures/fstab.lab
+[dry-run] would run: mount --fstab /var/tmp/storage-lab/em2qrvl3vzjwefp2/fstab-prcwiby.lab --target /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[2026-12-11T09:55:20Z] [INFO] LAB-04 setup done: /dev/loop<N>p1 mounted ro from lab fstab copy at /var/tmp/storage-lab/em2qrvl3vzjwefp2/m-myepb3hv
+[2026-12-11T09:55:20Z] [INFO] == lab04 setup exit=0
+[2026-12-11T09:55:20Z] [INFO] == lab04 verify (workdir /var/tmp/storage-lab/em2qrvl3vzjwefp2)
+[dry-run] lab04 verify would validate /var/tmp/storage-lab/em2qrvl3vzjwefp2/.state/registry.json and run read-only checks
+[2026-12-11T09:55:20Z] [INFO] == lab04 verify exit=0
+[2026-12-11T09:55:20Z] [INFO] == lab04 cleanup (workdir /var/tmp/storage-lab/em2qrvl3vzjwefp2)
+[dry-run] lab04 cleanup would validate /var/tmp/storage-lab/em2qrvl3vzjwefp2/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:20Z] [INFO] == lab04 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab05 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:21Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:21Z] [INFO] == lab05 setup (workdir /var/tmp/storage-lab/4qkkw54gitdpmlkd)
+[dry-run] would create /var/tmp/storage-lab/4qkkw54gitdpmlkd (mode 700) and registry
+[dry-run] would run: truncate -s 512M -- /var/tmp/storage-lab/4qkkw54gitdpmlkd/img-\<random\>.img
+[dry-run] would run: sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:p76h5lby6 -- /var/tmp/storage-lab/4qkkw54gitdpmlkd/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/4qkkw54gitdpmlkd/img-\<random\>.img
+[dry-run] would run: partprobe -s -- /dev/loop\<N\>
+[dry-run] would run: mkfs.ext4 -q -L f5v5qzgb5kq -U 8358dfbb-14d2-41ce-b28a-9129357309ec -- /dev/loop\<N\>p1
+[dry-run] would mkdir /var/tmp/storage-lab/4qkkw54gitdpmlkd/m-brofivcl
+[dry-run] would run: mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop\<N\>p1 /var/tmp/storage-lab/4qkkw54gitdpmlkd/m-brofivcl
+[dry-run] would pick 3 random unused UIDs and 2 GIDs, create private/shared/acl dirs, test umask and ACLs
+[2026-12-11T09:55:21Z] [INFO] == lab05 setup exit=0
+[2026-12-11T09:55:21Z] [INFO] == lab05 verify (workdir /var/tmp/storage-lab/4qkkw54gitdpmlkd)
+[dry-run] lab05 verify would validate /var/tmp/storage-lab/4qkkw54gitdpmlkd/.state/registry.json and run read-only checks
+[2026-12-11T09:55:21Z] [INFO] == lab05 verify exit=0
+[2026-12-11T09:55:21Z] [INFO] == lab05 cleanup (workdir /var/tmp/storage-lab/4qkkw54gitdpmlkd)
+[dry-run] lab05 cleanup would validate /var/tmp/storage-lab/4qkkw54gitdpmlkd/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:21Z] [INFO] == lab05 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab06 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:21Z] [WARN] preflight would refuse a real run (rc=2); continuing in dry-run only
+[2026-12-11T09:55:21Z] [INFO] == lab06 setup (workdir /var/tmp/storage-lab/daxula2tz6es4qtf)
+[dry-run] would create /var/tmp/storage-lab/daxula2tz6es4qtf (mode 700) and registry
+[dry-run] would run: truncate -s 1024M -- /var/tmp/storage-lab/daxula2tz6es4qtf/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/daxula2tz6es4qtf/img-\<random\>.img
+[dry-run] would run: pvcreate -q --devices /dev/loop\<N\> -- /dev/loop\<N\>
+[dry-run] would run: vgcreate -q --devices /dev/loop\<N\> -- grnheulraiq /dev/loop\<N\>
+[dry-run] would run: lvcreate -q -y -L 400M -n vy6merv6t -- grnheulraiq
+[dry-run] would run: mkfs.ext4 -q -L ffv5woqsrce -U 319a5316-1c85-4509-aa59-31a923723a2d -- /dev/grnheulraiq/vy6merv6t
+[dry-run] would mkdir /var/tmp/storage-lab/daxula2tz6es4qtf/m-24uzpbzp
+[dry-run] would run: mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/grnheulraiq/vy6merv6t /var/tmp/storage-lab/daxula2tz6es4qtf/m-24uzpbzp
+[2026-12-11T09:55:21Z] [INFO] == lab06 setup exit=0
+[2026-12-11T09:55:21Z] [INFO] == lab06 verify (workdir /var/tmp/storage-lab/daxula2tz6es4qtf)
+[dry-run] lab06 verify would validate /var/tmp/storage-lab/daxula2tz6es4qtf/.state/registry.json and run read-only checks
+[2026-12-11T09:55:21Z] [INFO] == lab06 verify exit=0
+[2026-12-11T09:55:21Z] [INFO] == lab06 cleanup (workdir /var/tmp/storage-lab/daxula2tz6es4qtf)
+[dry-run] lab06 cleanup would validate /var/tmp/storage-lab/daxula2tz6es4qtf/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:21Z] [INFO] == lab06 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab07 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:21Z] [WARN] preflight would refuse a real run (rc=2); continuing in dry-run only
+[2026-12-11T09:55:21Z] [INFO] == lab07 setup (workdir /var/tmp/storage-lab/vtdhwbj6xtnojenq)
+[dry-run] would create /var/tmp/storage-lab/vtdhwbj6xtnojenq (mode 700) and registry
+[dry-run] would run: truncate -s 1024M -- /var/tmp/storage-lab/vtdhwbj6xtnojenq/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/vtdhwbj6xtnojenq/img-\<random\>.img
+[dry-run] would run: pvcreate -q --devices /dev/loop\<N\> -- /dev/loop\<N\>
+[dry-run] would run: vgcreate -q --devices /dev/loop\<N\> -- gchzekgbks4 /dev/loop\<N\>
+[dry-run] would run: lvcreate -q -y -L 400M -n vmnu56egn -- gchzekgbks4
+[dry-run] would run: mkfs.ext4 -q -L fvhnuvh7p34 -U 4361701d-4e0f-4102-b9cb-a9cf67904421 -- /dev/gchzekgbks4/vmnu56egn
+[dry-run] would mkdir /var/tmp/storage-lab/vtdhwbj6xtnojenq/m-fgb37aoy
+[dry-run] would run: mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/gchzekgbks4/vmnu56egn /var/tmp/storage-lab/vtdhwbj6xtnojenq/m-fgb37aoy
+[dry-run] would run: lvextend -q -L +200M -- /dev/gchzekgbks4/vmnu56egn
+[dry-run] would run: resize2fs -- /dev/gchzekgbks4/vmnu56egn
+[2026-12-11T09:55:21Z] [INFO] == lab07 setup exit=0
+[2026-12-11T09:55:21Z] [INFO] == lab07 verify (workdir /var/tmp/storage-lab/vtdhwbj6xtnojenq)
+[dry-run] lab07 verify would validate /var/tmp/storage-lab/vtdhwbj6xtnojenq/.state/registry.json and run read-only checks
+[2026-12-11T09:55:21Z] [INFO] == lab07 verify exit=0
+[2026-12-11T09:55:21Z] [INFO] == lab07 cleanup (workdir /var/tmp/storage-lab/vtdhwbj6xtnojenq)
+[dry-run] lab07 cleanup would validate /var/tmp/storage-lab/vtdhwbj6xtnojenq/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:21Z] [INFO] == lab07 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab08 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:22Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:22Z] [INFO] == lab08 setup (workdir /var/tmp/storage-lab/5xrywkoir7xsmtke)
+[dry-run] would create /var/tmp/storage-lab/5xrywkoir7xsmtke (mode 700) and registry
+[dry-run] would run: truncate -s 512M -- /var/tmp/storage-lab/5xrywkoir7xsmtke/img-\<random\>.img
+[dry-run] would run: sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:ppyib5p27 -- /var/tmp/storage-lab/5xrywkoir7xsmtke/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/5xrywkoir7xsmtke/img-\<random\>.img
+[dry-run] would run: partprobe -s -- /dev/loop\<N\>
+[dry-run] would run: mkfs.ext4 -q -L fn2owi4otyu -U fb9d6293-b52d-403c-b152-2ba0cc716eaa -- /dev/loop\<N\>p1
+[dry-run] would mkdir /var/tmp/storage-lab/5xrywkoir7xsmtke/m-ew367d2d
+[dry-run] would run: mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop\<N\>p1 /var/tmp/storage-lab/5xrywkoir7xsmtke/m-ew367d2d
+[dry-run] would create a sample data set, a tar backup with ACLs/xattrs, a manifest, and a restore dir
+[2026-12-11T09:55:22Z] [INFO] == lab08 setup exit=0
+[2026-12-11T09:55:22Z] [INFO] == lab08 verify (workdir /var/tmp/storage-lab/5xrywkoir7xsmtke)
+[dry-run] lab08 verify would validate /var/tmp/storage-lab/5xrywkoir7xsmtke/.state/registry.json and run read-only checks
+[2026-12-11T09:55:22Z] [INFO] == lab08 verify exit=0
+[2026-12-11T09:55:22Z] [INFO] == lab08 cleanup (workdir /var/tmp/storage-lab/5xrywkoir7xsmtke)
+[dry-run] lab08 cleanup would validate /var/tmp/storage-lab/5xrywkoir7xsmtke/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:22Z] [INFO] == lab08 cleanup exit=0
+
+$ /home/user/linux-storage/scripts/run-lab.sh lab09 --dry-run --allow-container-in-vm
+[2026-12-11T09:55:22Z] [WARN] preflight would refuse a real run (rc=3); continuing in dry-run only
+[2026-12-11T09:55:22Z] [INFO] == lab09 setup (workdir /var/tmp/storage-lab/d6gzpqpxlho5izys)
+[dry-run] would create /var/tmp/storage-lab/d6gzpqpxlho5izys (mode 700) and registry
+[dry-run] would run: truncate -s 128M -- /var/tmp/storage-lab/d6gzpqpxlho5izys/img-\<random\>.img
+[dry-run] would run: sgdisk --clear --new=1:1MiB:0 --typecode=1:8300 --change-name=1:pmyyxqxn4 -- /var/tmp/storage-lab/d6gzpqpxlho5izys/img-\<random\>.img
+[dry-run] would run: losetup --find --show --partscan -- /var/tmp/storage-lab/d6gzpqpxlho5izys/img-\<random\>.img
+[dry-run] would run: partprobe -s -- /dev/loop\<N\>
+[dry-run] would run: mkfs.ext4 -q -L fzyiqkq7uzi -U d25a0638-6ceb-4349-a2a1-368af7e93d30 -N 1024 -m 0 -- /dev/loop\<N\>p1
+[dry-run] would mkdir /var/tmp/storage-lab/d6gzpqpxlho5izys/m-gixuwkg7
+[dry-run] would run: mount -t ext4 -o rw\,nodev\,nosuid\,noexec -- /dev/loop\<N\>p1 /var/tmp/storage-lab/d6gzpqpxlho5izys/m-gixuwkg7
+[dry-run] would run 5 scenarios: ENOSPC, inode exhaustion, EACCES, wrong UUID, fsck -n on unmounted fs
+[2026-12-11T09:55:22Z] [INFO] == lab09 setup exit=0
+[2026-12-11T09:55:22Z] [INFO] == lab09 verify (workdir /var/tmp/storage-lab/d6gzpqpxlho5izys)
+[dry-run] lab09 verify would validate /var/tmp/storage-lab/d6gzpqpxlho5izys/.state/registry.json and run read-only checks
+[2026-12-11T09:55:22Z] [INFO] == lab09 verify exit=0
+[2026-12-11T09:55:22Z] [INFO] == lab09 cleanup (workdir /var/tmp/storage-lab/d6gzpqpxlho5izys)
+[dry-run] lab09 cleanup would validate /var/tmp/storage-lab/d6gzpqpxlho5izys/.state/registry.json and reverse registered resources
+[2026-12-11T09:55:22Z] [INFO] == lab09 cleanup exit=0

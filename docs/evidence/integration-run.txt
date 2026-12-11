@@ -1,0 +1,49 @@
+PASS  I-PF-READY     preflight READY with confirmation
+PASS  I-PF-NOCONF    preflight refuses without confirmation (rc 3)
+PASS  I-LAB01        lab01 setup+verify+cleanup (rc=0)
+PASS  I-RES01        no loop/mount/dir left after lab01
+PASS  I-LAB02        lab02 setup+verify+cleanup (rc=0)
+PASS  I-RES02        no loop/mount/dir left after lab02
+PASS  I-LAB03        lab03 setup+verify+cleanup (rc=0)
+PASS  I-RES03        no loop/mount/dir left after lab03
+PASS  I-LAB04        lab04 setup+verify+cleanup (rc=0)
+PASS  I-RES04        no loop/mount/dir left after lab04
+PASS  I-LAB05        lab05 setup+verify+cleanup (rc=0)
+PASS  I-RES05        no loop/mount/dir left after lab05
+NOT-EXECUTED I-LAB06        lab06: kernel has no device-mapper (exit 2 prerequisite)
+PASS  I-RES06        no loop/mount/dir left after lab06
+NOT-EXECUTED I-LAB07        lab07: kernel has no device-mapper (exit 2 prerequisite)
+PASS  I-RES07        no loop/mount/dir left after lab07
+PASS  I-LAB08        lab08 setup+verify+cleanup (rc=0)
+PASS  I-RES08        no loop/mount/dir left after lab08
+PASS  I-LAB09        lab09 setup+verify+cleanup (rc=0)
+PASS  I-RES09        no loop/mount/dir left after lab09
+PASS  I-NFR02-SETUP  lab02 and lab09 set up concurrently
+PASS  I-NFR02-DISTINCT each run got its own loop (/dev/loop0, /dev/loop1)
+PASS  I-NFR02-VERIFY both verify while running side by side
+PASS  I-NFR02-CLEAN  both cleanups exit 0
+PASS  I-NFR02-RESIDUE no residue after two labs
+PASS  I-TC13         second cleanup is a no-op (rc 0 then 0)
+PASS  I-TC13-RES     no loops/mounts/dirs for the run
+PASS  I-TC12-RC      cleanup reports incomplete (exit 6)
+PASS  I-TC12-MOUNTED mount left in place (no lazy/force)
+PASS  I-TC12-STATE   registry kept for documented intervention
+PASS  I-TC12-NOFORCE no umount -l/-f in the run log
+PASS  I-TC12-RETRY   cleanup succeeds after the holder exits
+PASS  I-TC12-RES     no residue
+PASS  I-TC02-SYMLINK symlinked workdir refused (rc 3)
+PASS  I-TC02-DEV     --workdir /dev/loop0 refused (rc 3)
+PASS  I-TC02-DEVICE  --device /dev/vda refused (rc 3)
+PASS  I-TC02-NOLOOP  no loop was attached
+PASS  I-TC02-EMPTY   real dir behind the symlink untouched
+PASS  I-TC03-VERIFY  verify refuses forged backing inode (rc 3)
+PASS  I-TC03-CLEAN   cleanup refuses forged backing inode (rc 3)
+PASS  I-TC03-KEPT    loop still attached, nothing removed
+PASS  I-TC03-RESTORE cleanup works after registry restored
+PASS  I-TC03-RES     no residue
+PASS  I-TC09         foreign PV in lab VG blocks every LVM mutation and cleanup
+PASS  I-TC09-RES     no residue
+PASS  I-FR14         dry-run of all labs: no loop, no mount, no dir
+log: /home/user/linux-storage/logs/integration-20261211T100918Z.log
+
+SUMMARY: 44 passed, 0 failed, 2 not executed

@@ -1,0 +1,107 @@
+== lab08 verify — run p2i7ie755jq53n6c — 2026-12-11T09:54:48Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+PASS  backup archive unchanged since it was made (sha256) (= a5f7df20988666852d5d8c26e106c07e29d4afbf30436224311603aa94078231)
+PASS  source still matches the saved manifest (= e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./empty.txt
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./notes.txt
+9782dec41cedcfb491cb39caa8115226aa194b8fe7d204b29f599f9ff009f7bd  ./random.bin
+2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74  ./sparse.img
+f706a0028e5c338878824299d9eedd036490939a3ef1803447d576ff9e208d34  ./sub/deep/nested.bin
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./sub/hardlink-notes
+97e89a6aeab50862a77a0192293b9aa5c677ee7f31b84e65a7cc922c847d844f  ./sub/owned.txt)
+PASS  restored tree matches the saved manifest (names + sha256) (= e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./empty.txt
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./notes.txt
+9782dec41cedcfb491cb39caa8115226aa194b8fe7d204b29f599f9ff009f7bd  ./random.bin
+2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74  ./sparse.img
+f706a0028e5c338878824299d9eedd036490939a3ef1803447d576ff9e208d34  ./sub/deep/nested.bin
+78d5c18ecbae7e3b7f138c2f8a69f296a3e85c119e46552234879d604c638630  ./sub/hardlink-notes
+97e89a6aeab50862a77a0192293b9aa5c677ee7f31b84e65a7cc922c847d844f  ./sub/owned.txt)
+   files in manifest: 7
+PASS  restored metadata (type/mode/uid/gid/link target/link count/size) matches (= empty.txt|f|600|0|0||1|0
+link-to-notes|l|777|0|0|notes.txt|1|9
+notes.txt|f|600|0|0||2|28
+random.bin|f|640|0|0||1|1048576
+sparse.img|f|600|0|0||1|8388608
+sub/deep/nested.bin|f|600|0|0||1|4096
+sub/deep|d|750|0|0||2|4096
+sub/hardlink-notes|f|600|0|0||2|28
+sub/owned.txt|f|640|862751|869875||1|22
+sub|d|750|0|0||3|4096
+|d|750|0|0||3|4096)
+PASS  restored ACLs match (= # file: .
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::---
+
+# file: ./empty.txt
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./notes.txt
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./random.bin
+# owner: 0
+# group: 0
+user::rw-
+user:862751:r--
+group::---
+mask::r--
+other::---
+
+# file: ./sparse.img
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./sub
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::---
+
+# file: ./sub/deep
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::---
+
+# file: ./sub/deep/nested.bin
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./sub/hardlink-notes
+# owner: 0
+# group: 0
+user::rw-
+group::---
+other::---
+
+# file: ./sub/owned.txt
+# owner: 862751
+# group: 869875
+user::rw-
+group::r--
+other::---)
+PASS  symlink restored as a symlink to notes.txt (= notes.txt)
+PASS  hard link restored (same inode as notes.txt) (= 516490)
+PASS  owner of sub/owned.txt kept as numeric uid (= 862751)
+PASS  sparse file restored sparse (allocated < 1 MiB)
+PASS  tar --diff: archive vs live source shows no differences (= 0)
+PASS  restore lives on a different filesystem than the source (independent copy)
+RESULT: PASS (11/11)

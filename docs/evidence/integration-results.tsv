@@ -1,0 +1,46 @@
+I-PF-READY	PASS	preflight READY with confirmation
+I-PF-NOCONF	PASS	preflight refuses without confirmation (rc 3)
+I-LAB01	PASS	lab01 setup+verify+cleanup (rc=0)
+I-RES01	PASS	no loop/mount/dir left after lab01
+I-LAB02	PASS	lab02 setup+verify+cleanup (rc=0)
+I-RES02	PASS	no loop/mount/dir left after lab02
+I-LAB03	PASS	lab03 setup+verify+cleanup (rc=0)
+I-RES03	PASS	no loop/mount/dir left after lab03
+I-LAB04	PASS	lab04 setup+verify+cleanup (rc=0)
+I-RES04	PASS	no loop/mount/dir left after lab04
+I-LAB05	PASS	lab05 setup+verify+cleanup (rc=0)
+I-RES05	PASS	no loop/mount/dir left after lab05
+I-LAB06	NOT-EXECUTED	lab06: kernel has no device-mapper (exit 2 prerequisite)
+I-RES06	PASS	no loop/mount/dir left after lab06
+I-LAB07	NOT-EXECUTED	lab07: kernel has no device-mapper (exit 2 prerequisite)
+I-RES07	PASS	no loop/mount/dir left after lab07
+I-LAB08	PASS	lab08 setup+verify+cleanup (rc=0)
+I-RES08	PASS	no loop/mount/dir left after lab08
+I-LAB09	PASS	lab09 setup+verify+cleanup (rc=0)
+I-RES09	PASS	no loop/mount/dir left after lab09
+I-NFR02-SETUP	PASS	lab02 and lab09 set up concurrently
+I-NFR02-DISTINCT	PASS	each run got its own loop (/dev/loop0, /dev/loop1)
+I-NFR02-VERIFY	PASS	both verify while running side by side
+I-NFR02-CLEAN	PASS	both cleanups exit 0
+I-NFR02-RESIDUE	PASS	no residue after two labs
+I-TC13	PASS	second cleanup is a no-op (rc 0 then 0)
+I-TC13-RES	PASS	no loops/mounts/dirs for the run
+I-TC12-RC	PASS	cleanup reports incomplete (exit 6)
+I-TC12-MOUNTED	PASS	mount left in place (no lazy/force)
+I-TC12-STATE	PASS	registry kept for documented intervention
+I-TC12-NOFORCE	PASS	no umount -l/-f in the run log
+I-TC12-RETRY	PASS	cleanup succeeds after the holder exits
+I-TC12-RES	PASS	no residue
+I-TC02-SYMLINK	PASS	symlinked workdir refused (rc 3)
+I-TC02-DEV	PASS	--workdir /dev/loop0 refused (rc 3)
+I-TC02-DEVICE	PASS	--device /dev/vda refused (rc 3)
+I-TC02-NOLOOP	PASS	no loop was attached
+I-TC02-EMPTY	PASS	real dir behind the symlink untouched
+I-TC03-VERIFY	PASS	verify refuses forged backing inode (rc 3)
+I-TC03-CLEAN	PASS	cleanup refuses forged backing inode (rc 3)
+I-TC03-KEPT	PASS	loop still attached, nothing removed
+I-TC03-RESTORE	PASS	cleanup works after registry restored
+I-TC03-RES	PASS	no residue
+I-TC09	PASS	foreign PV in lab VG blocks every LVM mutation and cleanup
+I-TC09-RES	PASS	no residue
+I-FR14	PASS	dry-run of all labs: no loop, no mount, no dir

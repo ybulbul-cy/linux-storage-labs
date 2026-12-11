@@ -1,0 +1,18 @@
+== lab01 verify — run kjt6kddq3247p5wf — 2026-12-11T09:54:28Z
+   kernel: 6.18.44-fc-v1523 | distro: Ubuntu 24.04.5 LTS
+   findmnt -T workdir: source=/dev/vda target=/ fstype=ext4
+PASS  findmnt and df name the same mount source (= /dev/vda)
+PASS  findmnt and df name the same mount target (= /)
+PASS  df size equals statfs f_blocks*f_frsize (= 270553174016)
+   lsblk: /dev/vda is TYPE=disk (block device behind the workdir filesystem)
+PASS  lsblk knows the block device behind the workdir mount
+   sparse.bin: apparent=67108864 bytes, allocated=0 bytes
+PASS  sparse file apparent size is 64 MiB (MiB = 1048576 B) (= 67108864)
+PASS  sparse file allocates < 1 MiB on disk (du counts blocks)
+PASS  dense file allocates >= 4 MiB
+PASS  200 empty files exist (= 200)
+PASS  du --inodes counts 200 files + 1 directory (= 201)
+   many/: inodes=201, allocated=4096 bytes (only the directory blocks)
+   df -i: inodes total=16777216 used=199099
+PASS  df -i reports inode usage below the total
+RESULT: PASS (10/10)

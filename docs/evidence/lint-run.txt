@@ -1,0 +1,3 @@
+bash -n: 39 files checked
+shellcheck version: 0.9.0: 0 findings
+rc=0

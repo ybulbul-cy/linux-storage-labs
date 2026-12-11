@@ -1,0 +1,5 @@
+# SC2016: we deliberately write sh -c '... "$1" ...' sh "$path" so that a path
+# is passed as an argument and never pasted into code. That is the safe form.
+disable=SC2016
+external-sources=true
+source-path=SCRIPTDIR
